@@ -128,6 +128,12 @@
 
         const apiUrl = `/nextjs-api/stream/create-evaluation`;
 
+        // Generate evaluation ID FIRST - all message IDs must come AFTER this
+        const evaluationId = uuidv7();
+
+        // Small delay to ensure message IDs have later timestamps
+        await new Promise(resolve => setTimeout(resolve, 2));
+
         const newMessages = [];
         let lastMsgId = null;
 
@@ -167,9 +173,6 @@
         // Last message should be user message for userMessageId
         const lastUserMsgId = newMessages.filter(m => m.role === 'user').slice(-1)[0]?.id || uuidv7();
         const lastAssistantMsgId = uuidv7();
-
-        // Generate a fresh session ID for this evaluation
-        const evaluationId = uuidv7();
 
         const body = {
             id: evaluationId,

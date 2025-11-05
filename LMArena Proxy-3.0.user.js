@@ -132,7 +132,7 @@
         const evaluationId = uuidv7();
 
         // Small delay to ensure message IDs have later timestamps
-        await new Promise(resolve => setTimeout(resolve, 2));
+        await new Promise(resolve => setTimeout(resolve, 45));
 
         const newMessages = [];
         let lastMsgId = null;
